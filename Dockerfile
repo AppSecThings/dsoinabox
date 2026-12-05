@@ -6,17 +6,17 @@
 ############################
 # Stage: tools (fetch CLIs)
 ############################
-FROM debian:trixie-slim@sha256:89c1ea91e897f0fe0a3731595330bc45b8bdef4047464a07116f891a94054b31 AS tools
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS tools
 
 # Scanner versions are pinned so two builds of the same commit produce the same
-# image. Override at build time, e.g. --build-arg SYFT_VERSION=v1.55.0.
+# image. Override at build time, e.g. --build-arg SYFT_VERSION=v1.57.2.
 # The weekly update routine bumps these ARGs from their `# upstream:` sources.
 # upstream: github-releases anchore/syft
-ARG SYFT_VERSION=v1.55.0
+ARG SYFT_VERSION=v1.57.2
 # upstream: github-releases anchore/grype
-ARG GRYPE_VERSION=v0.121.0
+ARG GRYPE_VERSION=v0.122.1
 # upstream: github-releases opengrep/opengrep
-ARG OPENGREP_VERSION=v1.31.0
+ARG OPENGREP_VERSION=v2.1.0
 ARG TARGETARCH
 
 RUN apt-get update && \
@@ -56,10 +56,10 @@ RUN set -eux; \
 ############################
 # Stage: trufflehog (install script)
 ############################
-FROM debian:trixie-slim@sha256:89c1ea91e897f0fe0a3731595330bc45b8bdef4047464a07116f891a94054b31 AS trufflehog-install
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS trufflehog-install
 
 # upstream: github-releases trufflesecurity/trufflehog
-ARG TRUFFLEHOG_VERSION=v3.99.3
+ARG TRUFFLEHOG_VERSION=v3.100.1
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl tar bash && \
     rm -rf /var/lib/apt/lists/*
 
@@ -73,10 +73,10 @@ RUN set -eux; \
 ############################
 # Stage: runtime
 ############################
-FROM python:3.12-slim@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159 AS runtime
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
 
 # upstream: pypi checkov
-ARG CHECKOV_VERSION=3.3.30
+ARG CHECKOV_VERSION=3.4.11
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
