@@ -6,7 +6,7 @@
 ############################
 # Stage: tools (fetch CLIs)
 ############################
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS tools
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS tools
 
 # Scanner versions are pinned so two builds of the same commit produce the same
 # image. Override at build time, e.g. --build-arg SYFT_VERSION=v1.57.2.
@@ -56,7 +56,7 @@ RUN set -eux; \
 ############################
 # Stage: trufflehog (install script)
 ############################
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS trufflehog-install
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS trufflehog-install
 
 # upstream: github-releases trufflesecurity/trufflehog
 ARG TRUFFLEHOG_VERSION=v3.100.1
@@ -73,10 +73,10 @@ RUN set -eux; \
 ############################
 # Stage: runtime
 ############################
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS runtime
 
 # upstream: pypi checkov
-ARG CHECKOV_VERSION=3.4.14
+ARG CHECKOV_VERSION=3.4.15
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
