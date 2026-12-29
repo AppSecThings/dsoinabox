@@ -12,11 +12,11 @@ FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a63
 # image. Override at build time, e.g. --build-arg SYFT_VERSION=v1.57.2.
 # The weekly update routine bumps these ARGs from their `# upstream:` sources.
 # upstream: github-releases anchore/syft
-ARG SYFT_VERSION=v1.57.2
+ARG SYFT_VERSION=v1.58.0
 # upstream: github-releases anchore/grype
-ARG GRYPE_VERSION=v0.122.1
+ARG GRYPE_VERSION=v0.124.0
 # upstream: github-releases opengrep/opengrep
-ARG OPENGREP_VERSION=v2.1.0
+ARG OPENGREP_VERSION=v2.2.0
 ARG TARGETARCH
 
 RUN apt-get update && \
@@ -59,7 +59,7 @@ RUN set -eux; \
 FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS trufflehog-install
 
 # upstream: github-releases trufflesecurity/trufflehog
-ARG TRUFFLEHOG_VERSION=v3.100.1
+ARG TRUFFLEHOG_VERSION=v3.100.2
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl tar bash && \
     rm -rf /var/lib/apt/lists/*
 
@@ -73,7 +73,7 @@ RUN set -eux; \
 ############################
 # Stage: runtime
 ############################
-FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS runtime
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS runtime
 
 # upstream: pypi checkov
 ARG CHECKOV_VERSION=3.4.15
